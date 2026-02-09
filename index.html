@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funny Stickers Shop</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; line-height: 1.6; }
+        header { background-color: #ff6b6b; color: white; text-align: center; padding: 20px; position: relative; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .search-bar { display: flex; gap: 10px; }
+        .search-bar input { padding: 8px; border: none; border-radius: 5px; width: 200px; }
+        .search-bar button { padding: 8px 12px; background: #4ecdc4; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .view-cart { background: #333; color: white; padding: 10px; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .categories { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .category-btn { padding: 10px 15px; background: #ddd; border: none; border-radius: 5px; cursor: pointer; }
+        .category-btn.active { background: #4ecdc4; color: white; }
+        .sticker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .sticker { background: white; border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .sticker:hover { transform: scale(1.05); }
+        .sticker img { max-width: 100%; height: auto; border-radius: 5px; }
+        .sticker h3 { margin: 10px 0; }
+        .sticker p { color: #666; }
+        button { background-color: #4ecdc4; color: white; border: none; padding: 12px 18px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background 0.2s; }
+        button:hover { background-color: #45b7aa; }
+        .buy-now { background: #ff6b6b; margin-top: 10px; }
+        .cart-toggle { position: fixed; top: 20px; right: 20px; background: #333; color: white; padding: 15px; border-radius: 50%; cursor: pointer; font-size: 18px; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+        .cart { position: fixed; top: 0; right: -350px; width: 350px; height: 100%; background: white; box-shadow: -2px 0 5px rgba(0,0,0,0.2); transition: right 0.3s; padding: 20px; overflow-y: auto; z-index: 1000; }
+        .cart.open { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 10px; border-bottom: 1px solid #eee; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+        .cart-item-details { flex: 1; margin-left: 15px; }
+        .cart-item-details h4 { margin: 0; font-size: 16px; }
+        .cart-item-details p { margin: 5px 0; color: #666; }
+        .quantity-controls { display: flex; align-items: center; gap: 10px; }
+        .quantity-controls button { padding: 5px 10px; width: 30px; height: 30px; }
+        .remove-btn { background: #ff6b6b; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        .total { font-weight: bold; margin-top: 20px; font-size: 18px; }
+        footer { background-color: #333; color: white; text-align: center; padding: 20px; margin-top: 20px; }
+        .contact-form { max-width: 400px; margin: 0 auto; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin: 10px 0; border: none; border-radius: 5px; }
+        .contact-form button { width: 100%; }
+        @media (max-width: 768px) { .header-content { flex-direction: column; gap: 10px; } .search-bar input { width: 150px; } .cart { width: 100%; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Funny Stickers Shop</h1>
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="Search stickers..." aria-label="Search stickers">
+                <button id="search-btn">Search</button>
+            </div>
+            <a href="#" class="view-cart" id="view-cart-link">View Cart (0)</a>
+        </div>
+        <p>Stick it to 'em with hilarious designs!</p>
+    </header>
+    <div class="container">
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="animals">Animals</button>
+            <button class="category-btn" data-category="food">Food</button>
+        </div>
+        <div class="sticker-grid" id="sticker-grid">
+            <div class="sticker" data-id="1" data-name="Grumpy Cat" data-price="5.99" data-category="animals">
+                <img src="https://via.placeholder.com/200x150?text=Funny+Cat" alt="Funny Cat Sticker">
+                <h3>Grumpy Cat</h3>
+                <p>$5.99 - The original meme master.</p>
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="buy-now">Buy Now</button>
+            </div>
+            <div class="sticker" data-id="2" data-name="Dancing Banana" data-price="4.99" data-category="food">
+                <img src="https://via.placeholder.com/200x150?text=Dancing+Banana" alt="Dancing Banana Sticker">
+                <h3>Dancing Banana</h3>
+                <p>$4.99 - Peel out the fun!</p>
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="buy-now">Buy Now</button>
+            </div>
+            <div class="sticker" data-id="3" data-name="Sassy Squirrel" data-price="6.99" data-category="animals">
+                <img src="https://via.placeholder.com/200x150?text=Sassy+Squirrel" alt="Sassy Squirrel Sticker">
+                <h3>Sassy Squirrel</h3>
+                <p>$6.99 - Nutty and sassy.</p>
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="buy-now">Buy Now</button>
+            </div>
+            <div class="sticker" data-id="4" data-name="Awkward Turtle" data-price="5.49" data-category="animals">
+                <img src="https://via.placeholder.com/200x150?text=Awkward+Turtle" alt="Awkward Turtle Sticker">
+                <h3>Awkward Turtle</h3>
+                <p>$5.49 - Shell-shocked humor.</p>
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="buy-now">Buy Now</button>
+            </div>
+        </div>
+    </div>
+    <div class="cart-toggle" id="cart-toggle" aria-label="Toggle cart">🛒<span id="cart-count">0</span></div>
+    <div class="cart" id="cart">
+        <h3>Shopping Cart</h3>
+        <div id="cart-items"></div>
+        <div class="total">Total: $0.00</div>
+        <button id="clear-cart">Clear Cart</button>
+        <button id="checkout">Checkout</button>
+    </div>
+    <footer>
+        <h3>Contact Us</h3>
+        <form class="contact-form" id="contact-form">
+            <input type="text" placeholder="Your Name" required aria-label="Your Name">
+            <input type="email" placeholder="Your Email" required aria-label="Your Email">
+            <textarea placeholder="Message" rows="4" required aria-label="Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p>&copy; 2023 Funny Stickers Shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || {};
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartElement = document.getElementById('cart');
+        const cartItems = document.getElementById('cart-items');
+        const totalElement = document.querySelector('.total');
+        const clearCartBtn = document.getElementById('clear-cart');
+        const checkoutBtn = document.getElementById('checkout');
+        const viewCartLink = document.getElementById('view-cart-link');
+        const cartCount = document.getElementById('cart-count');
+        const searchInput = document.getElementById('search');
+        const searchBtn = document.getElementById('search-btn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const stickers = document.querySelectorAll('.sticker');
+        const contactForm = document.getElementById('contact-form');
+
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            let itemCount = 0;
+            for (const id in cart) {
+                const item = cart[id];
+                total += item.price * item.quantity;
+                itemCount += item.quantity;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price} x ${item.quantity} = $${(item.price * item.quantity).toFixed(2)}</p>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="decrease" data-id="${id}" aria-label="Decrease quantity">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="increase" data-id="${id}" aria-label="Increase quantity">+</button>
+                        <button class="remove-btn" data-id="${id}" aria-label="Remove item">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(itemDiv);
+            }
+            totalElement.textContent = `Total: $${total.toFixed(2)}`;
+            cartCount.textContent = itemCount;
+            viewCartLink.textContent = `View Cart (${itemCount})`;
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function filterStickers() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+            stickers.forEach(sticker => {
+                const name = sticker.dataset.name.toLowerCase();
+                const category = sticker.dataset.category;
+                const matchesSearch = name.includes(searchTerm);
+                const matchesCategory = activeCategory === 'all' || category === activeCategory;
+                sticker.style.display = matchesSearch && matchesCategory ? 'block' : 'none';
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('add-to-cart') || e.target.classList.contains('buy-now')) {
+                const sticker = e.target.closest('.sticker');
+                const id = sticker.dataset.id;
+                const name = sticker.dataset.name;
+                const price = parseFloat(sticker.dataset.price);
+                const img = sticker.querySelector('img').src;
+                if (!cart[id]) {
+                    cart[id] = { name, price, img, quantity: 0 };
+                }
+                cart[id].quantity++;
+                updateCartDisplay();
+                if (e.target.classList.contains('buy-now')) {
+                    cartElement.classList.add('open');
+                }
+            } else if (e.target.classList.contains('increase')) {
+                const id = e.target.dataset.id;
+                cart[id].quantity++;
+                updateCartDisplay();
+            } else if (e.target.classList.contains('decrease')) {
+                const id = e.target.dataset.id;
+                if (cart[id].quantity > 1) {
+                    cart[id].quantity--;
+                } else {
+                    delete cart[id];
+                }
+                updateCartDisplay();
+            } else if (e.target.classList.contains('remove-btn')) {
+                const id = e.target.dataset.id;
+                delete cart[id];
+                updateCartDisplay();
+            } else if (e.target.id === 'cart-toggle' || e.target.id === 'view-cart-link') {
+                cartElement.classList.toggle('open');
+            } else if (e.target.id === 'clear-cart') {
+                for (const id in cart) delete cart[id];
+                updateCartDisplay();
+            } else if (e.target.id === 'checkout') {
+                const total = totalElement.textContent.split('$')[1];
+                alert(`Checkout total: $${total}. (Demo—integrate payment for real use.)`);
+            } else if (e.target.classList.contains('category-btn')) {
+                categoryBtns.forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                filterStickers();
+            }
+        });
+
+        searchBtn.addEventListener('click', filterStickers);
+        searchInput.addEventListener('input', filterStickers);
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent. (Demo—integrate backend for real submissions.)');
+            contactForm.reset();
+        });
+
+        updateCartDisplay(); // Initial load
+    </script>
+</body>
+</html>
